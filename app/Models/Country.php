@@ -1,0 +1,16 @@
+<?php
+class Country extends Model {
+    protected $primaryKey = 'country_id';
+    public $incrementing = false;
+    protected $keyType = 'string';
+
+    public function region() {
+        return $this->belongsTo(Region::class, 'region_id');
+    }
+
+    public function locations() {
+        return $this->hasMany(Location::class, 'country_id');
+    }
+}
+
+?>
